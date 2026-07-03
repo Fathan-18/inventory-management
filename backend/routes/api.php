@@ -4,6 +4,10 @@ use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\DepartmentController;
 use App\Http\Controllers\Api\V1\MemberController;
 use App\Http\Controllers\Api\V1\PositionController;
+use App\Http\Controllers\Api\V1\CategoryController;
+use App\Http\Controllers\Api\V1\InventoryStatusController;
+use App\Http\Controllers\Api\V1\InventoryController;
+use App\Http\Controllers\Api\V1\InventoryImageController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -16,5 +20,9 @@ Route::prefix('v1')->group(function () {
         Route::apiResource('departments', DepartmentController::class);
         Route::apiResource('positions', PositionController::class);
         Route::apiResource('members', MemberController::class);
+        Route::apiResource('categories', CategoryController::class);
+        Route::apiResource('inventory-statuses', InventoryStatusController::class);
+        Route::apiResource('inventories', InventoryController::class);
+        Route::delete('inventories/{inventory}/images/{image}', [InventoryImageController::class, 'destroy']);
     });
 });

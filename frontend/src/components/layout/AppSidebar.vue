@@ -5,6 +5,10 @@ import {
   CubeIcon,
   ChartBarIcon,
   ArrowRightOnRectangleIcon,
+  HomeIcon,
+  BuildingOfficeIcon,
+  DocumentChartBarIcon,
+  Cog6ToothIcon
 } from '@heroicons/vue/24/outline'
 import { useAuthStore } from '@/stores/auth'
 import { useRouter } from 'vue-router'
@@ -14,9 +18,12 @@ const router = useRouter()
 const authStore = useAuthStore()
 
 const navigation = [
-  { name: 'Members', to: '/members', icon: UsersIcon, active: true },
-  { name: 'Inventory', to: '#', icon: CubeIcon, disabled: true },
-  { name: 'Dashboard', to: '#', icon: ChartBarIcon, disabled: true },
+  { name: 'Dashboard', to: '/', icon: HomeIcon },
+  { name: 'Members', to: '/members', icon: UsersIcon },
+  { name: 'Inventory', to: '/inventories', icon: CubeIcon },
+  { name: 'Departments', to: '#', icon: BuildingOfficeIcon, disabled: true },
+  { name: 'Reports', to: '#', icon: DocumentChartBarIcon, disabled: true },
+  { name: 'Settings', to: '#', icon: Cog6ToothIcon, disabled: true },
 ]
 
 async function handleLogout() {

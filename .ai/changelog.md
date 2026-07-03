@@ -27,6 +27,10 @@
 - Member Management page created
 - Authentication integrated
 
+### Bug Fixes
+
+- Added missing `App\Utils\ApiResponse` utility class to resolve runtime errors in API controllers.
+
 ### Current Progress
 
 Authentication and Member Management are working.

@@ -15,6 +15,8 @@ class DatabaseSeeder extends Seeder
             AdminUserSeeder::class,
             DepartmentSeeder::class,
             PositionSeeder::class,
+            CategorySeeder::class,
+            InventoryStatusSeeder::class,
         ]);
     }
 }

@@ -20,6 +20,10 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(DepartmentRepositoryInterface::class, EloquentDepartmentRepository::class);
         $this->app->bind(PositionRepositoryInterface::class, EloquentPositionRepository::class);
         $this->app->bind(MemberRepositoryInterface::class, EloquentMemberRepository::class);
+        
+        $this->app->bind(\App\Repositories\Contracts\CategoryRepositoryInterface::class, \App\Repositories\Eloquent\EloquentCategoryRepository::class);
+        $this->app->bind(\App\Repositories\Contracts\InventoryStatusRepositoryInterface::class, \App\Repositories\Eloquent\EloquentInventoryStatusRepository::class);
+        $this->app->bind(\App\Repositories\Contracts\InventoryRepositoryInterface::class, \App\Repositories\Eloquent\EloquentInventoryRepository::class);
     }
 
     /**

@@ -28,6 +28,7 @@ Sanctum authentication is implemented.
 - REST API structure
 - Vue SPA structure
 - Basic Member Management UI
+- Added ApiResponse utility class
 
 ---
 

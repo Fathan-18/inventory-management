@@ -33,4 +33,9 @@ class Member extends Model
     {
         return $this->belongsTo(Position::class);
     }
+
+    public function inventories(): HasMany
+    {
+        return $this->hasMany(Inventory::class);
+    }
 }
