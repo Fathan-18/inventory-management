@@ -1,15 +1,33 @@
-Laravel 13
+Project Name
 
-Vue 3
+Inventory Management System
 
-REST API
+Architecture
+
+Laravel REST API
+
+Vue SPA
 
 Repository Pattern
 
 Service Layer
 
-Sanctum
+Authentication
 
-SPA
+Laravel Sanctum
 
-Botika UI
+Database
+
+MySQL
+
+Current Version
+
+v0.2.5
+
+Current Sprint
+
+Sprint 2 Completed
+
+Next Sprint
+
+Dashboard Analytics

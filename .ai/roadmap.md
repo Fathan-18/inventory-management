@@ -1,19 +1,27 @@
 # Roadmap
 
 ## Sprint 1
-✅ Member Management
+
+✅ Authentication
+
+✅ Member
 
 ## Sprint 2
-✅ Inventory Management
+
+✅ Inventory
 
 ## Sprint 3
-⬜ Dashboard Analytics
+
+⬜ Dashboard
 
 ## Sprint 4
+
 ⬜ Reports
 
 ## Sprint 5
+
 ⬜ Settings
 
 ## Sprint 6
+
 ⬜ Deployment

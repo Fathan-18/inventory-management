@@ -56,6 +56,8 @@ Existing modules include:
 - Member Management
 - Department Management
 - Position Management
+- Inventory Management
+- Categories & Statuses
 - REST API
 - Vue SPA
 
@@ -84,6 +86,8 @@ Maintain consistency in:
 - Typography
 - Colors
 - Spacing
+- Empty States
+- Loading Skeletons
 
 If the current UI differs from the Figma, prefer refactoring the UI instead of rewriting the backend.
 
@@ -135,15 +139,18 @@ Methods:
 
 Every protected endpoint must require Bearer Token authentication via Laravel Sanctum.
 
-Return standardized JSON responses.
+Return standardized JSON responses via `ApiResponse` utility class.
 
 Example:
 
 ```json
 {
   "success": true,
-  "message": "",
-  "data": {}
+  "message": "Resource retrieved successfully",
+  "data": {
+    "id": 1,
+    "name": "Sample"
+  }
 }
 ```
 
@@ -160,13 +167,16 @@ Current tables include:
 - positions
 - members
 - personal_access_tokens
-
-Future modules may include:
-
 - categories
 - inventory_statuses
 - inventories
 - inventory_images
+
+Future modules may include:
+
+- dashboard_analytics
+- reports
+- settings
 
 ---
 

@@ -2,6 +2,8 @@
 
 Modern Inventory Management System built using Laravel 13 and Vue 3.
 
+**Version:** v0.2.5
+
 ## Tech Stack
 
 Backend

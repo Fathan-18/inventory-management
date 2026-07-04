@@ -1,23 +1,41 @@
 # Project Memory
 
-## Completed
+## Current Version
 
-### Sprint 1
-- Authentication
-- Member CRUD
-- Department CRUD
-- Position CRUD
-
-### Sprint 2
-- Fixed frontend API response data structure parsing
-- Inventory Frontend UI Polished (Debounce, Styling, Empty States)
-- Fixed image delete UI flow and refined Inventory Card layout (removed divider)
-- Performed final Sprint 2 QA review (Fixed filter placeholder logic and added table skeleton loaders)w
-- UI Polishing
+v0.2.5
 
 ## Current Status
 
-Sprint 3: Dashboard Analytics (Phase 1 Backend API Completed)
+Sprint 2 Completed
 
-Next:
-Phase 2 Frontend Analytics Dashboard
+## Completed Modules
+
+### Authentication
+- Login
+- Sanctum
+- Bearer Token
+
+### Member Management
+- Department
+- Position
+- Member CRUD API
+- Member Frontend
+
+### Inventory Management
+- Category
+- Inventory Status
+- Inventory CRUD
+- Image Upload
+- Image Delete
+- Search
+- Filter
+- Pagination
+- Multiple Images
+- Inventory Code Generator
+- UI Polishing
+
+## Next Sprint
+
+Sprint 3
+
+Dashboard Analytics
