@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.3.0-beta — Sprint 3 Phase 2 (Dashboard Frontend Layout)
+
+### Added
+
+- `src/services/dashboardService.js` — Axios wrapper for `GET /api/v1/dashboard/summary`
+- `src/stores/dashboard.js` — Pinia store with `fetchSummary()`, state for summary/charts/recent
+- `src/components/dashboard/StatCard.vue` — reusable stat card with icon, label, and formatted value
+- `src/components/dashboard/DashboardSkeleton.vue` — full-page skeleton matching the dashboard layout
+- `src/views/dashboard/DashboardView.vue` — dashboard page: stat cards, chart placeholders, recent placeholders, refresh button, error state
+
+### Modified
+
+- `src/router/index.js` — added `/dashboard` route; changed `/` redirect from `/members` to `/dashboard`; guest redirect after login now goes to `dashboard`
+- `src/components/layout/AppSidebar.vue` — fixed Dashboard nav link from `/` to `/dashboard`; corrected active-link detection logic
+
 ## v0.3.0-alpha — Sprint 3 Phase 1 (Dashboard Backend API)
 
 ### Added

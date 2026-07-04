@@ -18,7 +18,7 @@ const router = useRouter()
 const authStore = useAuthStore()
 
 const navigation = [
-  { name: 'Dashboard', to: '/', icon: HomeIcon },
+  { name: 'Dashboard', to: '/dashboard', icon: HomeIcon },
   { name: 'Members', to: '/members', icon: UsersIcon },
   { name: 'Inventory', to: '/inventories', icon: CubeIcon },
   { name: 'Departments', to: '#', icon: BuildingOfficeIcon, disabled: true },
@@ -49,7 +49,7 @@ async function handleLogout() {
           :to="item.to"
           class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition"
           :class="
-            route.path.startsWith(item.to)
+            route.path === item.to || (item.to !== '/dashboard' && route.path.startsWith(item.to))
               ? 'bg-sidebar-active text-white'
               : 'text-indigo-200 hover:bg-sidebar-hover hover:text-white'
           "

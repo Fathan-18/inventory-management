@@ -12,7 +12,13 @@ const router = createRouter({
     },
     {
       path: '/',
-      redirect: '/members',
+      redirect: '/dashboard',
+    },
+    {
+      path: '/dashboard',
+      name: 'dashboard',
+      component: () => import('@/views/dashboard/DashboardView.vue'),
+      meta: { requiresAuth: true },
     },
     {
       path: '/members',
@@ -38,7 +44,7 @@ router.beforeEach((to, from, next) => {
   }
 
   if (to.meta.guest && authStore.isAuthenticated) {
-    next({ name: 'members' })
+    next({ name: 'dashboard' })
     return
   }
 

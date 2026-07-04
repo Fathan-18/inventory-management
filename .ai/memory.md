@@ -6,7 +6,7 @@ v0.3.0-alpha
 
 ## Current Status
 
-Sprint 3 Phase 1 Completed (Dashboard Backend API)
+Sprint 3 Phase 2 Completed (Dashboard Frontend Layout)
 
 ## Completed Modules
 
@@ -34,8 +34,15 @@ Sprint 3 Phase 1 Completed (Dashboard Backend API)
 - Inventory Code Generator
 - UI Polishing
 
+### Dashboard Analytics
+- `dashboardService.js` — API service
+- `stores/dashboard.js` — Pinia store
+- `StatCard.vue` — reusable summary card component
+- `DashboardSkeleton.vue` — full-page loading skeleton
+- `DashboardView.vue` — main dashboard page with stat cards, chart placeholders, recent placeholders
+
 ## Next Sprint
 
-Sprint 3 Phase 2
+Sprint 3 Phase 3
 
-Dashboard Frontend (Vue + Chart.js)
+Dashboard Charts (Chart.js) + Recent Cards
