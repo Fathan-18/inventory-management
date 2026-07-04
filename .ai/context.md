@@ -1,71 +1,15 @@
-# Project Context
+Laravel 13
 
-## Project Name
+Vue 3
 
-Inventory Management System
+REST API
 
-## Project Type
+Repository Pattern
 
-Fullstack Web Application
+Service Layer
 
-## Purpose
+Sanctum
 
-This project is built as a Technical Assessment and Portfolio Project.
+SPA
 
-The goal is to develop a modern Inventory Management System with a clean architecture, RESTful API, and a Vue Single Page Application while closely following the provided Figma design.
-
----
-
-# Tech Stack
-
-## Backend
-
-- Laravel 13
-- PHP 8.3
-- MySQL
-- Laravel Sanctum
-- REST API
-
-## Frontend
-
-- Vue 3
-- Vite
-- Vue Router
-- Pinia
-- Axios
-- Tailwind CSS
-- Chart.js
-- SweetAlert2
-
----
-
-# Architecture
-
-Backend and Frontend are separated.
-
-Backend provides REST API.
-
-Frontend consumes API using Axios.
-
-Authentication uses Laravel Sanctum with Bearer Token.
-
----
-
-# Current Implemented Modules
-
-- Authentication
-- Member Management
-- Department Management
-- Position Management
-
-Inventory and Analytics are not finished yet.
-
----
-
-# UI Requirement
-
-The frontend MUST follow the provided Botika Design System Figma as closely as possible.
-
-The backend should not be rewritten only to satisfy UI changes.
-
-Prefer refactoring frontend components.
+Botika UI

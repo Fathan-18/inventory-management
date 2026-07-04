@@ -1,100 +1,29 @@
 # Project Memory
 
-## Current Status
-
-Project is already initialized.
-
-Laravel backend is running.
-
-Vue frontend is running.
-
-Database connection is working.
-
-Sanctum authentication is implemented.
-
----
-
 ## Completed
 
-- Laravel installed
-- Vue installed
-- Sanctum configured
-- Login API
-- Logout API
-- Current User API
+### Sprint 1
+- Authentication
+- Member CRUD
 - Department CRUD
 - Position CRUD
-- Member CRUD
-- REST API structure
-- Vue SPA structure
-- Basic Member Management UI
-- Added ApiResponse utility class
-- Fixed frontend API response data structure parsing
-- Inventory Frontend UI Polished (Debounce, Styling, Empty States)
-- Fixed image delete UI flow and refined Inventory Card layout (removed divider)
 
----
+### Sprint 2
+- Category CRUD API
+- Inventory Status CRUD API
+- Inventory CRUD
+- Multiple Image Upload
+- Delete Image
+- Search
+- Filter
+- Pagination
+- Frontend Inventory UI
+- Image Preview
+- UI Polishing
 
-## Database
+## Current Status
 
-Current tables
+Sprint 2 Completed
 
-- users
-- departments
-- positions
-- members
-- personal_access_tokens
-
-Laravel default tables
-
-- cache
-- jobs
-- sessions
-- failed_jobs
-- password_reset_tokens
-
----
-
-## API
-
-Current routes
-
-Authentication
-
-- POST /api/v1/auth/login
-- POST /api/v1/auth/logout
-- GET /api/v1/auth/me
-
-Departments
-
-- CRUD
-
-Positions
-
-- CRUD
-
-Members
-
-- CRUD
-
----
-
-## Current Focus
-
-The next major task is Inventory Management.
-
-After Inventory is completed:
-
-Analytics Dashboard
-
-Then:
-
-Frontend UI Refactor according to Figma.
-
----
-
-## Important
-
-Never recreate modules that already exist.
-
-Continue from the current implementation.
+Next Sprint:
+Dashboard Analytics
