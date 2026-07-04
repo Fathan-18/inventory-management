@@ -46,7 +46,7 @@ defineEmits(['update:modelValue'])
       :class="{ 'border-red-500 focus:border-red-500 focus:ring-red-500/20': error }"
       @change="$emit('update:modelValue', $event.target.value)"
     >
-      <option value="">{{ placeholder }}</option>
+      <option v-if="placeholder" value="" disabled hidden>{{ placeholder }}</option>
       <option v-for="option in options" :key="option.value" :value="option.value">
         {{ option.label }}
       </option>

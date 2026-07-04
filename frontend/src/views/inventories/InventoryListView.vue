@@ -188,9 +188,9 @@ onMounted(async () => {
             placeholder="Cari kode, nama, SN..."
             class="xl:col-span-2"
           />
-          <AppSelect v-model="filters.category_id" label="Kategori" :options="categoryFilterOptions" />
-          <AppSelect v-model="filters.inventory_status_id" label="Status" :options="statusFilterOptions" />
-          <AppSelect v-model="filters.department_id" label="Departemen" :options="departmentFilterOptions" />
+          <AppSelect v-model="filters.category_id" label="Kategori" :options="categoryFilterOptions" placeholder="" />
+          <AppSelect v-model="filters.inventory_status_id" label="Status" :options="statusFilterOptions" placeholder="" />
+          <AppSelect v-model="filters.department_id" label="Departemen" :options="departmentFilterOptions" placeholder="" />
         </div>
       </div>
 

@@ -9,21 +9,15 @@
 - Position CRUD
 
 ### Sprint 2
-- Category CRUD API
-- Inventory Status CRUD API
-- Inventory CRUD
-- Multiple Image Upload
-- Delete Image
-- Search
-- Filter
-- Pagination
-- Frontend Inventory UI
-- Image Preview
+- Fixed frontend API response data structure parsing
+- Inventory Frontend UI Polished (Debounce, Styling, Empty States)
+- Fixed image delete UI flow and refined Inventory Card layout (removed divider)
+- Performed final Sprint 2 QA review (Fixed filter placeholder logic and added table skeleton loaders)w
 - UI Polishing
 
 ## Current Status
 
-Sprint 2 Completed
+Sprint 3: Dashboard Analytics (Phase 1 Backend API Completed)
 
-Next Sprint:
-Dashboard Analytics
+Next:
+Phase 2 Frontend Analytics Dashboard

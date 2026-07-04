@@ -192,9 +192,9 @@ onMounted(async () => {
             placeholder="Search name, email, phone..."
             @keyup.enter="applyFilters"
           />
-          <AppSelect v-model="filters.department_id" :options="departmentFilterOptions" />
-          <AppSelect v-model="filters.position_id" :options="positionFilterOptions" />
-          <AppSelect v-model="filters.is_active" :options="statusOptions" />
+          <AppSelect v-model="filters.department_id" :options="departmentFilterOptions" placeholder="" />
+          <AppSelect v-model="filters.position_id" :options="positionFilterOptions" placeholder="" />
+          <AppSelect v-model="filters.is_active" :options="statusOptions" placeholder="" />
           <AppButton variant="secondary" @click="applyFilters">Apply Filters</AppButton>
         </div>
       </div>
