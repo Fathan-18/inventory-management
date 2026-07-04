@@ -29,22 +29,26 @@ class DashboardService
 
         return [
             'summary' => [
-                'total_members' => $this->dashboardRepository->getTotalMembers(),
-                'total_inventory' => $this->dashboardRepository->getTotalInventory(),
-                'total_categories' => $this->dashboardRepository->getTotalCategories(),
-                'total_departments' => $this->dashboardRepository->getTotalDepartments(),
-                'assigned_inventory' => $this->dashboardRepository->getAssignedInventory(),
+                'total_members'      => $this->dashboardRepository->getTotalMembers(),
+                'total_inventory'    => $this->dashboardRepository->getTotalInventory(),
+                'total_categories'   => $this->dashboardRepository->getTotalCategories(),
+                'total_departments'  => $this->dashboardRepository->getTotalDepartments(),
+                'assigned_inventory'   => $this->dashboardRepository->getAssignedInventory(),
                 'unassigned_inventory' => $this->dashboardRepository->getUnassignedInventory(),
             ],
             'charts' => [
-                'by_category' => $inventoryByCategory,
-                'by_status' => $inventoryByStatus,
+                'by_category' => $inventoryByCategory->values(),
+                'by_status'   => $inventoryByStatus->values(),
             ],
             'recent' => [
                 'inventories' => $this->dashboardRepository->getRecentInventories(),
-                'members' => $this->dashboardRepository->getRecentMembers(),
+                'members'     => $this->dashboardRepository->getRecentMembers(),
             ],
-            'generated_at' => Carbon::now()->toIso8601String(),
         ];
+    }
+
+    public function getGeneratedAt(): string
+    {
+        return Carbon::now()->toIso8601String();
     }
 }

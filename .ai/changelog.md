@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.3.0-alpha — Sprint 3 Phase 1 (Dashboard Backend API)
+
+### Added
+
+- `DashboardRepositoryInterface` — contract defining all 10 aggregation methods
+- `EloquentDashboardRepository` — Eloquent implementation of the interface
+- `DashboardService` — orchestrates repository calls; exposes `getSummary()` and `getGeneratedAt()`
+- `DashboardController` — handles `GET /api/v1/dashboard/summary`
+- Route: `GET /api/v1/dashboard/summary` registered under `auth:sanctum`
+- Binding: `DashboardRepositoryInterface → EloquentDashboardRepository` in `AppServiceProvider`
+
+### Improved
+
+- `generated_at` promoted to root-level response field (alongside `success`, `message`, `data`)
+- Chart data collections wrapped with `.values()` to ensure clean zero-indexed JSON arrays
+
 ## v0.2.5
 
 ### Added

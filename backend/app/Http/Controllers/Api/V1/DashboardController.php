@@ -16,6 +16,12 @@ class DashboardController extends Controller
     public function summary(): JsonResponse
     {
         $data = $this->dashboardService->getSummary();
-        return ApiResponse::success($data, 'Dashboard summary retrieved successfully');
+
+        return response()->json([
+            'success'      => true,
+            'message'      => 'Dashboard summary retrieved successfully',
+            'generated_at' => $this->dashboardService->getGeneratedAt(),
+            'data'         => $data,
+        ]);
     }
 }
