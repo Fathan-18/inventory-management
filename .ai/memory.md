@@ -29,6 +29,9 @@ Sanctum authentication is implemented.
 - Vue SPA structure
 - Basic Member Management UI
 - Added ApiResponse utility class
+- Fixed frontend API response data structure parsing
+- Inventory Frontend UI Polished (Debounce, Styling, Empty States)
+- Fixed image delete UI flow and refined Inventory Card layout (removed divider)
 
 ---
 

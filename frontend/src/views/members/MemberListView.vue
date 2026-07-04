@@ -71,8 +71,11 @@ async function loadMembers(page = 1) {
       is_active: filters.is_active !== '' ? filters.is_active : undefined,
     })
 
-    members.value = response.data.items
-    Object.assign(pagination, response.data.meta)
+    const responseData = response.data.data || {}
+    members.value = responseData.items || []
+    if (responseData.meta) {
+      Object.assign(pagination, responseData.meta)
+    }
   } catch (err) {
     error(err.response?.data?.message || 'Failed to load members')
   } finally {
@@ -86,8 +89,8 @@ async function loadFilterOptions() {
     positionService.getAll(),
   ])
 
-  departments.value = departmentResponse.data
-  positions.value = positionResponse.data
+  departments.value = departmentResponse.data.data || []
+  positions.value = positionResponse.data.data || []
 
   departmentFilterOptions.value = [
     { value: '', label: 'All Departments' },

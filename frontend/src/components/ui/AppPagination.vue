@@ -26,7 +26,6 @@ defineEmits(['page-change'])
     <div class="text-sm text-gray-700">
       Showing page <span class="font-medium">{{ currentPage }}</span> of
       <span class="font-medium">{{ lastPage }}</span>
-      ({{ total }} total)
     </div>
     <div class="flex gap-2">
       <button
@@ -35,7 +34,9 @@ defineEmits(['page-change'])
         :disabled="currentPage <= 1"
         @click="$emit('page-change', currentPage - 1)"
       >
-        Previous
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+        </svg>
       </button>
       <button
         type="button"
@@ -43,7 +44,9 @@ defineEmits(['page-change'])
         :disabled="currentPage >= lastPage"
         @click="$emit('page-change', currentPage + 1)"
       >
-        Next
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+        </svg>
       </button>
     </div>
   </div>

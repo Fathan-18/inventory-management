@@ -1,6 +1,6 @@
 <script setup>
-import { onMounted, ref } from 'vue'
-import { PencilSquareIcon, TrashIcon, PlusIcon } from '@heroicons/vue/24/outline'
+import { onMounted, ref, watch } from 'vue'
+import { PencilSquareIcon, TrashIcon, PlusIcon, PhotoIcon, CubeIcon } from '@heroicons/vue/24/outline'
 import AppLayout from '@/components/layout/AppLayout.vue'
 import AppNavbar from '@/components/layout/AppNavbar.vue'
 import AppButton from '@/components/ui/AppButton.vue'
@@ -63,7 +63,7 @@ async function loadFilterOptions() {
 
   try {
     const depRes = await departmentService.getAll()
-    departments.value = depRes.data
+    departments.value = depRes.data.data || []
     departmentFilterOptions.value = [
       { value: '', label: 'Semua Departemen' },
       ...departments.value.map((item) => ({ value: item.id, label: item.name })),
@@ -144,6 +144,18 @@ function handlePerPageChange() {
   store.fetchInventories(1)
 }
 
+let filterTimeout
+watch(
+  filters,
+  () => {
+    clearTimeout(filterTimeout)
+    filterTimeout = setTimeout(() => {
+      applyFilters()
+    }, 400)
+  },
+  { deep: true }
+)
+
 function getPrimaryImageUrl(inventory) {
   if (!inventory.images || inventory.images.length === 0) return null
   const primary = inventory.images.find(img => img.is_primary)
@@ -169,17 +181,16 @@ onMounted(async () => {
 
     <main class="space-y-6 p-6">
       <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-6">
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-5 items-end">
           <AppInput
             v-model="filters.search"
+            label="Pencarian"
             placeholder="Cari kode, nama, SN..."
-            @keyup.enter="applyFilters"
             class="xl:col-span-2"
           />
-          <AppSelect v-model="filters.category_id" :options="categoryFilterOptions" @change="applyFilters" />
-          <AppSelect v-model="filters.inventory_status_id" :options="statusFilterOptions" @change="applyFilters" />
-          <AppSelect v-model="filters.department_id" :options="departmentFilterOptions" @change="applyFilters" />
-          <AppButton variant="secondary" @click="applyFilters">Terapkan Filter</AppButton>
+          <AppSelect v-model="filters.category_id" label="Kategori" :options="categoryFilterOptions" />
+          <AppSelect v-model="filters.inventory_status_id" label="Status" :options="statusFilterOptions" />
+          <AppSelect v-model="filters.department_id" label="Departemen" :options="departmentFilterOptions" />
         </div>
       </div>
 
@@ -192,26 +203,24 @@ onMounted(async () => {
 
       <div>
         <AppTable :columns="columns" :loading="loading">
-          <tr v-for="inventory in inventories" :key="inventory.id" class="hover:bg-gray-50">
+          <tr v-for="inventory in inventories" :key="inventory.id" class="hover:bg-gray-100 hover:shadow-sm transition-all duration-200">
             <td class="whitespace-nowrap px-6 py-4">
-              <div class="flex h-12 w-12 items-center justify-center overflow-hidden rounded-lg bg-gray-100 border">
+              <div class="flex h-12 w-12 items-center justify-center overflow-hidden rounded-lg bg-gray-50 border border-gray-200 shadow-sm">
                 <img
                   v-if="getPrimaryImageUrl(inventory)"
                   :src="getPrimaryImageUrl(inventory)"
                   :alt="inventory.name"
                   class="h-full w-full object-cover"
                 />
-                <span v-else class="text-xs font-semibold text-gray-400">
-                  N/A
-                </span>
+                <PhotoIcon v-else class="h-6 w-6 text-gray-400" />
               </div>
             </td>
             <td class="whitespace-nowrap px-6 py-4">
               <div>
-                <p class="text-sm font-medium text-gray-900">{{ inventory.name }}</p>
-                <div class="flex flex-col gap-0.5 mt-0.5">
+                <p class="text-sm font-bold text-gray-900 mb-1">{{ inventory.name }}</p>
+                <div class="flex flex-col gap-1">
                   <span class="text-xs font-mono bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded inline-block w-fit">{{ inventory.code }}</span>
-                  <span v-if="inventory.serial_number" class="text-xs text-gray-500">SN: {{ inventory.serial_number }}</span>
+                  <span class="text-xs text-gray-400">Serial : {{ inventory.serial_number || '-' }}</span>
                 </div>
               </div>
             </td>
@@ -231,22 +240,22 @@ onMounted(async () => {
               <span v-else class="text-gray-400 italic">Tidak Ditugaskan</span>
             </td>
             <td class="whitespace-nowrap px-6 py-4 text-sm font-semibold text-gray-700">
-              {{ inventory.quantity }}
+              Qty: {{ inventory.quantity }}
             </td>
             <td class="whitespace-nowrap px-6 py-4">
               <div class="flex items-center gap-2">
                 <button
                   type="button"
-                  class="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-primary-600"
-                  title="Edit"
+                  class="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-primary-600 transition-colors"
+                  title="Edit Inventaris"
                   @click="openEditModal(inventory)"
                 >
                   <PencilSquareIcon class="h-4 w-4" />
                 </button>
                 <button
                   type="button"
-                  class="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-red-600"
-                  title="Delete"
+                  class="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-red-600 transition-colors"
+                  title="Hapus Inventaris"
                   @click="handleDelete(inventory)"
                 >
                   <TrashIcon class="h-4 w-4" />
@@ -255,8 +264,10 @@ onMounted(async () => {
             </td>
           </tr>
           <tr v-if="inventories.length === 0 && !loading">
-            <td colspan="7" class="px-6 py-12 text-center text-gray-500">
-              Tidak ada data inventaris yang ditemukan.
+            <td colspan="7" class="px-6 py-16 text-center">
+              <CubeIcon class="mx-auto h-12 w-12 text-gray-300 mb-3" />
+              <p class="text-sm font-medium text-gray-900">Belum ada inventaris</p>
+              <p class="text-sm text-gray-500 mt-1">Tambahkan barang inventaris baru untuk memulai.</p>
             </td>
           </tr>
         </AppTable>

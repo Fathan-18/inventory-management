@@ -8,7 +8,7 @@ import { categoryService } from '@/services/categoryService'
 import { inventoryStatusService } from '@/services/inventoryStatusService'
 import { memberService } from '@/services/memberService'
 import { inventoryService } from '@/services/inventoryService'
-import { useNotification } from '@/composables/useNotification'
+import { useNotification, useConfirm } from '@/composables/useNotification'
 import { XMarkIcon } from '@heroicons/vue/20/solid'
 
 const props = defineProps({
@@ -31,7 +31,8 @@ const statuses = ref([])
 const members = ref([])
 const newImagesPreviews = ref([])
 const existingImages = ref([])
-const { confirmDelete } = useNotification()
+const { confirmDelete } = useConfirm()
+const { success, error: notifyError } = useNotification()
 
 const form = reactive({
   name: '',
@@ -161,8 +162,10 @@ async function handleDeleteExistingImage(image) {
       await inventoryService.deleteImage(props.inventory.id, image.id)
       // Remove from UI
       existingImages.value = existingImages.value.filter(i => i.id !== image.id)
+      success('Gambar berhasil dihapus')
     } catch (error) {
       console.error('Failed to delete image', error)
+      notifyError('Gagal menghapus gambar')
     }
   }
 }
@@ -205,9 +208,9 @@ async function loadOptions() {
     memberService.getAll(),
   ])
 
-  categories.value = catRes.data
-  statuses.value = statusRes.data
-  members.value = memberRes.data
+  categories.value = catRes.data.data || []
+  statuses.value = statusRes.data.data || []
+  members.value = memberRes.data.data || []
 }
 
 function handleSubmit() {

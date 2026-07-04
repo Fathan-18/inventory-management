@@ -40,10 +40,11 @@ export const useInventoryStore = defineStore('inventory', () => {
         ...activeFilters,
       });
       
-      inventories.value = res.data.items || [];
+      const responseData = res.data.data || {};
+      inventories.value = responseData.items || [];
       
-      if (res.data.meta) {
-        Object.assign(pagination, res.data.meta);
+      if (responseData.meta) {
+        Object.assign(pagination, responseData.meta);
       }
     } catch (error) {
       console.error('Failed to fetch inventories:', error);
@@ -59,8 +60,8 @@ export const useInventoryStore = defineStore('inventory', () => {
         categoryService.getAll(),
         inventoryStatusService.getAll(),
       ]);
-      categories.value = catRes.data || [];
-      statuses.value = statusRes.data || [];
+      categories.value = catRes.data.data || [];
+      statuses.value = statusRes.data.data || [];
     } catch (error) {
       console.error('Failed to fetch filter options:', error);
     }

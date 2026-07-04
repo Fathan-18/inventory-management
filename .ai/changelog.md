@@ -30,6 +30,16 @@
 ### Bug Fixes
 
 - Added missing `App\Utils\ApiResponse` utility class to resolve runtime errors in API controllers.
+- Fixed frontend API response parsing across all Vue components and Pinia stores to properly read the `data` wrapper added by `ApiResponse`.
+
+### Frontend Polish
+- Removed manual filter button and added 400ms debounce to search/filters.
+- Improved inventory table UI (icons, empty states, hover effects, row quantity format).
+- Added loading spinner to data tables.
+- Streamlined pagination text and replaced buttons with icons.
+- Added labels to Filter dropdowns.
+- Improved layout of the Item info card (bold name, badge, and serial number layout without divider).
+- Fixed the Existing Image Deletion bug by correctly importing useConfirm from composables.
 
 ### Current Progress
 

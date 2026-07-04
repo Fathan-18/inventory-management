@@ -122,8 +122,8 @@ async function loadOptions() {
     positionService.getAll(),
   ])
 
-  departments.value = departmentResponse.data
-  positions.value = positionResponse.data
+  departments.value = departmentResponse.data.data || []
+  positions.value = positionResponse.data.data || []
 }
 
 function handleSubmit() {
