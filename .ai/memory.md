@@ -6,7 +6,7 @@ v0.3.0-alpha
 
 ## Current Status
 
-Sprint 3 Phase 3 Completed (Dashboard Charts)
+Sprint 3 Completed (Dashboard Analytics)
 
 ## Completed Modules
 
@@ -42,9 +42,11 @@ Sprint 3 Phase 3 Completed (Dashboard Charts)
 - `DashboardView.vue` — main dashboard page with stat cards, chart placeholders, recent placeholders
 - `BarChart.vue` — Bar chart (Inventory by Category) via vue-chartjs
 - `DoughnutChart.vue` — Doughnut chart (Inventory by Status) via vue-chartjs
+- `RecentInventoryCard.vue` — Recent 5 inventories with thumbnail, code, category, status badge
+- `RecentMemberCard.vue` — Recent 5 members with avatar, department, position
 
 ## Next Sprint
 
-Sprint 3 Phase 4
+Sprint 4
 
-Dashboard Recent Cards (Inventory + Member)
+Reports Module

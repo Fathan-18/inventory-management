@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.3.2 — Sprint 3 Phase 5 (QA & Polish)
+
+### Improved
+
+- `DashboardView.vue` — displayed `generated_at` timestamp (formatted to `id-ID` locale) next to the Refresh button.
+- `EloquentDashboardRepository` — updated `getRecentInventories()` to eager load the `images` relation, enabling the frontend to properly display recent inventory thumbnails.
+- `DashboardService` — wrapped recent inventories and members with `InventoryResource` and `MemberResource` to ensure consistent data structure (e.g., date formatting, image URLs) matching the rest of the application API.
+
+
+## v0.3.1 — Sprint 3 Phase 4 (Dashboard Recent Activity)
+
+### Added
+
+- `src/components/dashboard/RecentInventoryCard.vue` — lists up to 5 recent inventories: thumbnail (with PhotoIcon fallback), name, inventory code, category, and status badge using `AppBadge`
+- `src/components/dashboard/RecentMemberCard.vue` — lists up to 5 recent members: avatar/initial/UserCircleIcon fallback, name, department, and position; both cards include a friendly empty state
+
+### Modified
+
+- `src/views/dashboard/DashboardView.vue` — replaced Recent placeholders with real `RecentInventoryCard` and `RecentMemberCard` components; exposed `recent` from the Pinia store
+
 ## v0.3.0 — Sprint 3 Phase 3 (Dashboard Charts)
 
 ### Added

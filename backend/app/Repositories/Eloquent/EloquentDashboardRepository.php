@@ -60,7 +60,7 @@ class EloquentDashboardRepository implements DashboardRepositoryInterface
 
     public function getRecentInventories(int $limit = 5): Collection
     {
-        return Inventory::with(['category:id,name', 'inventoryStatus:id,name', 'member:id,name'])
+        return Inventory::with(['category:id,name', 'inventoryStatus:id,name', 'member:id,name', 'images'])
             ->latest()
             ->take($limit)
             ->get();

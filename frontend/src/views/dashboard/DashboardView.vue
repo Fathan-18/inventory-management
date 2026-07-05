@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted } from 'vue'
+import { computed, onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import {
   UsersIcon,
@@ -17,10 +17,24 @@ import StatCard from '@/components/dashboard/StatCard.vue'
 import DashboardSkeleton from '@/components/dashboard/DashboardSkeleton.vue'
 import BarChart from '@/components/dashboard/BarChart.vue'
 import DoughnutChart from '@/components/dashboard/DoughnutChart.vue'
+import RecentInventoryCard from '@/components/dashboard/RecentInventoryCard.vue'
+import RecentMemberCard from '@/components/dashboard/RecentMemberCard.vue'
 import { useDashboardStore } from '@/stores/dashboard'
 
 const store = useDashboardStore()
-const { loading, error, summary, charts } = storeToRefs(store)
+const { loading, error, summary, charts, recent, generatedAt } = storeToRefs(store)
+
+const formattedLastUpdated = computed(() => {
+  if (!generatedAt.value) return ''
+  const date = new Date(generatedAt.value)
+  return date.toLocaleString('id-ID', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+})
 
 const statCards = [
   {
@@ -74,6 +88,9 @@ onMounted(() => store.fetchSummary())
   <AppLayout>
     <AppNavbar title="Dashboard" subtitle="Ringkasan data inventaris dan anggota organisasi">
       <template #actions>
+        <span v-if="formattedLastUpdated && !loading" class="hidden text-xs text-gray-500 sm:inline-block">
+          Update terakhir: {{ formattedLastUpdated }}
+        </span>
         <AppButton variant="secondary" :loading="loading" @click="store.fetchSummary()">
           <ArrowPathIcon class="h-4 w-4" :class="{ 'animate-spin': loading }" />
           Refresh
@@ -122,21 +139,10 @@ onMounted(() => store.fetchSummary())
           <DoughnutChart :data="charts.by_status" />
         </section>
 
-        <!-- Recent Sections Placeholder (Phase 4) -->
+        <!-- Recent Activity -->
         <section class="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <div class="rounded-xl border border-dashed border-gray-300 bg-white p-6 shadow-sm">
-            <h2 class="mb-4 text-sm font-semibold text-gray-500">Inventaris Terbaru</h2>
-            <div class="flex h-40 items-center justify-center rounded-lg bg-gray-50">
-              <p class="text-sm text-gray-400">Daftar tersedia di Sprint 3 Phase 4</p>
-            </div>
-          </div>
-
-          <div class="rounded-xl border border-dashed border-gray-300 bg-white p-6 shadow-sm">
-            <h2 class="mb-4 text-sm font-semibold text-gray-500">Anggota Terbaru</h2>
-            <div class="flex h-40 items-center justify-center rounded-lg bg-gray-50">
-              <p class="text-sm text-gray-400">Daftar tersedia di Sprint 3 Phase 4</p>
-            </div>
-          </div>
+          <RecentInventoryCard :inventories="recent.inventories" />
+          <RecentMemberCard :members="recent.members" />
         </section>
 
       </template>

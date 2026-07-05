@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Http\Resources\Api\V1\InventoryResource;
+use App\Http\Resources\Api\V1\MemberResource;
 use App\Repositories\Contracts\DashboardRepositoryInterface;
 use Carbon\Carbon;
 
@@ -41,8 +43,8 @@ class DashboardService
                 'by_status'   => $inventoryByStatus->values(),
             ],
             'recent' => [
-                'inventories' => $this->dashboardRepository->getRecentInventories(),
-                'members'     => $this->dashboardRepository->getRecentMembers(),
+                'inventories' => InventoryResource::collection($this->dashboardRepository->getRecentInventories()),
+                'members'     => MemberResource::collection($this->dashboardRepository->getRecentMembers()),
             ],
         ];
     }
