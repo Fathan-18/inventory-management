@@ -12,7 +12,7 @@
 
 ## Sprint 3
 
-⬜ Dashboard
+✅ Dashboard
 
 ## Sprint 4
 

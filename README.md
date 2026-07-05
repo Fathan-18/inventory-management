@@ -2,7 +2,7 @@
 
 Modern Inventory Management System built using Laravel 13 and Vue 3.
 
-**Version:** v0.2.5
+**Version:** v0.3.0
 
 ## Tech Stack
 
@@ -53,8 +53,8 @@ Architecture
 
 Current Sprint
 
-Sprint 2 Completed
+Sprint 3 Completed
 
 Next Sprint
 
-Dashboard Analytics
+Sprint 4 Reports 
