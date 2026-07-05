@@ -6,7 +6,7 @@ v0.3.0-alpha
 
 ## Current Status
 
-Sprint 3 Phase 2 Completed (Dashboard Frontend Layout)
+Sprint 3 Phase 3 Completed (Dashboard Charts)
 
 ## Completed Modules
 
@@ -40,9 +40,11 @@ Sprint 3 Phase 2 Completed (Dashboard Frontend Layout)
 - `StatCard.vue` — reusable summary card component
 - `DashboardSkeleton.vue` — full-page loading skeleton
 - `DashboardView.vue` — main dashboard page with stat cards, chart placeholders, recent placeholders
+- `BarChart.vue` — Bar chart (Inventory by Category) via vue-chartjs
+- `DoughnutChart.vue` — Doughnut chart (Inventory by Status) via vue-chartjs
 
 ## Next Sprint
 
-Sprint 3 Phase 3
+Sprint 3 Phase 4
 
-Dashboard Charts (Chart.js) + Recent Cards
+Dashboard Recent Cards (Inventory + Member)

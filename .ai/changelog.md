@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.3.0 — Sprint 3 Phase 3 (Dashboard Charts)
+
+### Added
+
+- `src/components/dashboard/BarChart.vue` — responsive bar chart (Inventory by Category) using `vue-chartjs`; rounded bars, grid lines, custom tooltip, empty state, consistent indigo/violet palette
+- `src/components/dashboard/DoughnutChart.vue` — animated doughnut chart (Inventory by Status) using `vue-chartjs`; 65% cutout, bottom legend, custom tooltip, empty state, semantic color palette
+
+### Modified
+
+- `src/views/dashboard/DashboardView.vue` — replaced chart section placeholders with real `BarChart` and `DoughnutChart` components fed from `charts.by_category` / `charts.by_status` from the Pinia store; updated Recent section comment to Phase 4
+
 ## v0.3.0-beta — Sprint 3 Phase 2 (Dashboard Frontend Layout)
 
 ### Added

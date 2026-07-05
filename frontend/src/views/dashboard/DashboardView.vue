@@ -9,17 +9,18 @@ import {
   CheckCircleIcon,
   XCircleIcon,
   ArrowPathIcon,
-  ChartBarIcon,
 } from '@heroicons/vue/24/outline'
 import AppLayout from '@/components/layout/AppLayout.vue'
 import AppNavbar from '@/components/layout/AppNavbar.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import StatCard from '@/components/dashboard/StatCard.vue'
 import DashboardSkeleton from '@/components/dashboard/DashboardSkeleton.vue'
+import BarChart from '@/components/dashboard/BarChart.vue'
+import DoughnutChart from '@/components/dashboard/DoughnutChart.vue'
 import { useDashboardStore } from '@/stores/dashboard'
 
 const store = useDashboardStore()
-const { loading, error, summary } = storeToRefs(store)
+const { loading, error, summary, charts } = storeToRefs(store)
 
 const statCards = [
   {
@@ -115,42 +116,25 @@ onMounted(() => store.fetchSummary())
           </div>
         </section>
 
-        <!-- Charts Placeholder (Phase 3) -->
+        <!-- Charts -->
         <section class="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <div class="rounded-xl border border-dashed border-gray-300 bg-white p-6 shadow-sm">
-            <div class="mb-4 flex items-center gap-2 text-gray-500">
-              <ChartBarIcon class="h-5 w-5" />
-              <h2 class="text-sm font-semibold">Inventaris per Kategori</h2>
-            </div>
-            <div class="flex h-56 items-center justify-center rounded-lg bg-gray-50">
-              <p class="text-sm text-gray-400">Grafik tersedia di Sprint 3 Phase 3</p>
-            </div>
-          </div>
-
-          <div class="rounded-xl border border-dashed border-gray-300 bg-white p-6 shadow-sm">
-            <div class="mb-4 flex items-center gap-2 text-gray-500">
-              <ChartBarIcon class="h-5 w-5" />
-              <h2 class="text-sm font-semibold">Inventaris per Status</h2>
-            </div>
-            <div class="flex h-56 items-center justify-center rounded-lg bg-gray-50">
-              <p class="text-sm text-gray-400">Grafik tersedia di Sprint 3 Phase 3</p>
-            </div>
-          </div>
+          <BarChart :data="charts.by_category" />
+          <DoughnutChart :data="charts.by_status" />
         </section>
 
-        <!-- Recent Sections Placeholder (Phase 3) -->
+        <!-- Recent Sections Placeholder (Phase 4) -->
         <section class="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div class="rounded-xl border border-dashed border-gray-300 bg-white p-6 shadow-sm">
             <h2 class="mb-4 text-sm font-semibold text-gray-500">Inventaris Terbaru</h2>
             <div class="flex h-40 items-center justify-center rounded-lg bg-gray-50">
-              <p class="text-sm text-gray-400">Daftar tersedia di Sprint 3 Phase 3</p>
+              <p class="text-sm text-gray-400">Daftar tersedia di Sprint 3 Phase 4</p>
             </div>
           </div>
 
           <div class="rounded-xl border border-dashed border-gray-300 bg-white p-6 shadow-sm">
             <h2 class="mb-4 text-sm font-semibold text-gray-500">Anggota Terbaru</h2>
             <div class="flex h-40 items-center justify-center rounded-lg bg-gray-50">
-              <p class="text-sm text-gray-400">Daftar tersedia di Sprint 3 Phase 3</p>
+              <p class="text-sm text-gray-400">Daftar tersedia di Sprint 3 Phase 4</p>
             </div>
           </div>
         </section>
