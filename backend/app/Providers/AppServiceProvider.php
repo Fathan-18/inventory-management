@@ -25,6 +25,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(\App\Repositories\Contracts\InventoryStatusRepositoryInterface::class, \App\Repositories\Eloquent\EloquentInventoryStatusRepository::class);
         $this->app->bind(\App\Repositories\Contracts\InventoryRepositoryInterface::class, \App\Repositories\Eloquent\EloquentInventoryRepository::class);
         $this->app->bind(\App\Repositories\Contracts\DashboardRepositoryInterface::class, \App\Repositories\Eloquent\EloquentDashboardRepository::class);
+        $this->app->bind(\App\Repositories\Contracts\ReportRepositoryInterface::class, \App\Repositories\Eloquent\EloquentReportRepository::class);
     }
 
     /**

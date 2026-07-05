@@ -22,7 +22,7 @@ const navigation = [
   { name: 'Members', to: '/members', icon: UsersIcon },
   { name: 'Inventory', to: '/inventories', icon: CubeIcon },
   { name: 'Departments', to: '#', icon: BuildingOfficeIcon, disabled: true },
-  { name: 'Reports', to: '#', icon: DocumentChartBarIcon, disabled: true },
+  { name: 'Reports', to: '/reports', icon: DocumentChartBarIcon },
   { name: 'Settings', to: '#', icon: Cog6ToothIcon, disabled: true },
 ]
 

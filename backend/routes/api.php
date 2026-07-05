@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\V1\InventoryStatusController;
 use App\Http\Controllers\Api\V1\InventoryController;
 use App\Http\Controllers\Api\V1\InventoryImageController;
 use App\Http\Controllers\Api\V1\DashboardController;
+use App\Http\Controllers\Api\V1\ReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -19,6 +20,8 @@ Route::prefix('v1')->group(function () {
         Route::get('auth/me', [AuthController::class, 'me']);
         
         Route::get('dashboard/summary', [DashboardController::class, 'summary']);
+        
+        Route::get('reports/inventory', [ReportController::class, 'inventory']);
 
         Route::apiResource('departments', DepartmentController::class);
         Route::apiResource('positions', PositionController::class);

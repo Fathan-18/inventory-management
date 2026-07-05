@@ -1,5 +1,31 @@
 # Changelog
 
+## v0.4.1-alpha — Sprint 4 Phase 2 (Reports Frontend Foundation)
+
+### Added
+
+- `src/services/reportService.js` — dedicated Axios wrapper for `GET /api/v1/reports/inventory`.
+- `src/stores/report.js` — Pinia store handling loading/error states, structured filter tracking, pagination, data mapping, and API hydration via `fetchReport()`.
+- `src/views/reports/InventoryReportView.vue` — foundational layout view for the reports page, properly connected to `AppLayout` and the Pinia store.
+
+### Modified
+
+- `src/router/index.js` — registered the `/reports` route.
+- `src/components/layout/AppSidebar.vue` — activated the Reports navigation link.
+
+
+## v0.4.0-alpha — Sprint 4 Phase 1 (Reports Backend API)
+
+### Added
+
+- `App\Repositories\Contracts\ReportRepositoryInterface` — defines `getInventoryReport()` and `getInventoryReportSummary()` tailored for reporting logic.
+- `App\Repositories\Eloquent\EloquentReportRepository` — implements reporting logic without mixing concerns into the CRUD `InventoryRepository`. Supports dynamic filtering (search, category, status, department, assignment status, and purchase date range) and accurate sum/count aggregations.
+- `App\Services\ReportService` — orchestrates repository calls and maps data through existing `InventoryResource` for a unified response shape.
+- `App\Http\Controllers\Api\V1\ReportController` — exposes `GET /api/v1/reports/inventory` endpoint validated via `InventoryReportRequest`.
+- Registered `ReportRepositoryInterface` binding in `AppServiceProvider`.
+- Registered report routes in `routes/api.php` under the Sanctum middleware.
+
+
 ## v0.3.2 — Sprint 3 Phase 5 (QA & Polish)
 
 ### Improved
