@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.4.2-alpha — Sprint 4 Phase 3 (Reports Frontend UI)
+
+### Added
+
+- `src/components/reports/ReportFilterPanel.vue` — advanced filter panel integrating Search, Category, Status, Department, Assignment Status, and Purchase Date ranges. Automatically fetches necessary select options from APIs.
+- `src/components/reports/ReportSummaryCards.vue` — dynamic summary section reusing `StatCard.vue` to display Total Items, Total Value (formatted as IDR currency), Assigned, and Unassigned inventory counts based on the active report filters.
+- `src/components/reports/ReportTable.vue` — dedicated data grid reusing `AppTable`, `AppBadge`, and `AppPagination`. Incorporates the image thumbnail patterns from the Inventory module, formats dates explicitly, and correctly renders null states (e.g., Unassigned members).
+
+### Modified
+
+- `src/views/reports/InventoryReportView.vue` — replaced the placeholder implementation with the full UI integration. Added robust layout structuring, a 400ms debounce `watch` on `store.filters`, and a `DashboardSkeleton` for initial loading states.
+
+
 ## v0.4.1-alpha — Sprint 4 Phase 2 (Reports Frontend Foundation)
 
 ### Added
