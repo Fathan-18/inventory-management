@@ -17,6 +17,14 @@ class EloquentReportRepository implements ReportRepositoryInterface
             ->paginate($perPage);
     }
 
+    public function getInventoryReportAll(array $filters)
+    {
+        return $this->buildBaseQuery($filters)
+            ->with(['category', 'inventoryStatus', 'member.department']) // Images might not be needed for excel, but keeping query consistent is fine, actually let's not load images to save memory
+            ->latest('inventories.created_at')
+            ->get();
+    }
+
     public function getInventoryReportSummary(array $filters): array
     {
         $query = $this->buildBaseQuery($filters);

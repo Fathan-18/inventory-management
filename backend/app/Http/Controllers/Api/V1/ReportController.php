@@ -29,4 +29,22 @@ class ReportController extends Controller
             'Inventory report retrieved successfully'
         );
     }
+
+    /**
+     * Export inventory report to Excel.
+     */
+    public function exportExcel(InventoryReportRequest $request)
+    {
+        $filters = $request->validated();
+        return $this->reportService->exportInventoryReportExcel($filters);
+    }
+
+    /**
+     * Export inventory report to PDF.
+     */
+    public function exportPdf(InventoryReportRequest $request)
+    {
+        $filters = $request->validated();
+        return $this->reportService->exportInventoryReportPdf($filters);
+    }
 }

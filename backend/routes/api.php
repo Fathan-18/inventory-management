@@ -21,6 +21,8 @@ Route::prefix('v1')->group(function () {
         
         Route::get('dashboard/summary', [DashboardController::class, 'summary']);
         
+        Route::get('reports/inventory/export/excel', [ReportController::class, 'exportExcel']);
+        Route::get('reports/inventory/export/pdf', [ReportController::class, 'exportPdf']);
         Route::get('reports/inventory', [ReportController::class, 'inventory']);
 
         Route::apiResource('departments', DepartmentController::class);

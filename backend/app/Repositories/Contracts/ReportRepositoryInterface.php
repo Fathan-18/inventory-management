@@ -22,4 +22,12 @@ interface ReportRepositoryInterface
      * @return array
      */
     public function getInventoryReportSummary(array $filters): array;
+
+    /**
+     * Get all inventory report data based on filters without pagination (for export).
+     *
+     * @param array $filters
+     * @return \Illuminate\Database\Eloquent\Collection
+     */
+    public function getInventoryReportAll(array $filters);
 }
